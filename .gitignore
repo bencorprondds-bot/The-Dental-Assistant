@@ -15,8 +15,8 @@
 *.db
 *.sqlite
 *.sqlite3
-data/
-database/
+/data/
+/database/
 
 # Credential storage
 credentials/
