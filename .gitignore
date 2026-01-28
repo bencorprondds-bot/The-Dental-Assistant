@@ -1,0 +1,191 @@
+# Dental Insurance Verification Platform - Git Ignore
+# CRITICAL: This file prevents sensitive data from being committed
+
+# =============================================================================
+# SECURITY - PHI AND CREDENTIALS (NEVER COMMIT)
+# =============================================================================
+
+# Environment files with secrets
+.env
+.env.*
+*.env
+!.env.example
+
+# Database files (contain PHI)
+*.db
+*.sqlite
+*.sqlite3
+data/
+database/
+
+# Credential storage
+credentials/
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+
+# Browser session data (contains cookies/tokens)
+browser_data/
+user_data/
+playwright_data/
+*.cookies
+*.session
+
+# Exported verification data (contains PHI)
+exports/
+reports/*.pdf
+output/
+
+# Log files (may contain PHI)
+logs/
+*.log
+
+# =============================================================================
+# PYTHON
+# =============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.env/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# =============================================================================
+# IDE AND EDITOR
+# =============================================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# =============================================================================
+# OS SPECIFIC
+# =============================================================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# =============================================================================
+# PROJECT SPECIFIC
+# =============================================================================
+
+# Test fixtures with real data
+tests/fixtures/real_data/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
+
+# Claude Code
+.claude/
