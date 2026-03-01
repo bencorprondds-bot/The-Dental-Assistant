@@ -1,7 +1,7 @@
 """
-Dental Insurance Verification Platform - Main Entry Point
+The Dental Assistant — Main Entry Point
 
-This module initializes the application and launches the GUI.
+Launches the FastAPI web application server.
 """
 
 import sys
@@ -30,45 +30,29 @@ def setup_application():
 
 
 def main():
-    """Main entry point for the application."""
-    # Initialize settings and logging
+    """Main entry point — starts the FastAPI server."""
+    import uvicorn
+
     settings = setup_application()
 
     from src.core.logging import get_logger
     logger = get_logger(__name__)
     logger.info(
-        "Starting application",
+        "Starting The Dental Assistant API",
         app_name=settings.app_name,
         version=settings.app_version,
         debug=settings.debug,
     )
 
-    # Import Qt after logging is configured
-    from PySide6.QtWidgets import QApplication
-    from PySide6.QtCore import Qt
-
-    # Create Qt application
-    app = QApplication(sys.argv)
-    app.setApplicationName(settings.app_name)
-    app.setApplicationVersion(settings.app_version)
-    app.setOrganizationName("Dental Assistant")
-
-    # Enable High DPI scaling
-    app.setAttribute(Qt.ApplicationAttribute.AA_UseHighDpiPixmaps)
-
-    # Import and create main window
-    from src.ui.main_window import MainWindow
-
-    window = MainWindow()
-    window.show()
-
-    logger.info("Application started successfully")
-
-    # Run the application
-    exit_code = app.exec()
-
-    logger.info("Application shutting down", exit_code=exit_code)
-    sys.exit(exit_code)
+    uvicorn.run(
+        "src.api.app:create_app",
+        factory=True,
+        host=settings.api_host,
+        port=settings.api_port,
+        workers=settings.api_workers if not settings.debug else 1,
+        reload=settings.debug,
+        log_level=settings.log_level.lower(),
+    )
 
 
 if __name__ == "__main__":

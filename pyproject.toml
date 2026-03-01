@@ -3,12 +3,12 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dental-insurance-verifier"
-version = "0.1.0"
-description = "HIPAA-compliant dental insurance verification platform"
+name = "the-dental-assistant"
+version = "0.2.0"
+description = "HIPAA-compliant AI-powered dental practice management platform"
 readme = "README.md"
 license = {text = "Proprietary"}
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
     {name = "Dental Assistant Team"}
 ]
@@ -16,28 +16,49 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Healthcare Industry",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Operating System :: OS Independent",
     "Topic :: Office/Business",
+    "Framework :: FastAPI",
 ]
 dependencies = [
-    "PySide6>=6.5.0",
-    "playwright>=1.40.0",
-    "keyring>=24.0.0",
-    "httpx>=0.25.0",
+    # Web framework
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "python-multipart>=0.0.6",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    # AI / LLM
+    "anthropic>=0.40.0",
+    # Telephony
+    "twilio>=9.0.0",
+    # Database
+    "sqlalchemy>=2.0.0",
+    "alembic>=1.13.0",
+    "aiosqlite>=0.19.0",
+    "asyncpg>=0.29.0",
+    # Vector store for RAG
+    "pgvector>=0.2.4",
+    # Task queue
+    "celery[redis]>=5.3.0",
+    "redis>=5.0.0",
+    # Core utilities
     "pydantic>=2.5.0",
     "pydantic-settings>=2.1.0",
     "python-dotenv>=1.0.0",
     "structlog>=23.2.0",
+    "httpx>=0.25.0",
+    # Security / HIPAA
     "cryptography>=41.0.0",
+    "keyring>=24.0.0",
     "pyotp>=2.9.0",
-    "aiosqlite>=0.19.0",
-    "sqlalchemy>=2.0.0",
-    "alembic>=1.13.0",
+    # Browser automation (insurance verification)
+    "playwright>=1.40.0",
+    # Document processing
     "reportlab>=4.0.0",
-    "pyperclip>=1.8.0",
+    # FHIR integration
+    "fhir.resources>=7.0.0",
 ]
 
 [project.optional-dependencies]
@@ -53,15 +74,10 @@ dev = [
 ]
 pms = [
     "mysql-connector-python>=8.2.0",
-    "pywinauto>=0.6.8;sys_platform=='win32'",
-    "pyautogui>=0.9.54",
 ]
 
 [project.scripts]
-dental-verifier = "src.main:main"
-
-[project.gui-scripts]
-dental-verifier-gui = "src.main:main"
+dental-assistant = "src.main:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -69,7 +85,7 @@ include = ["src*"]
 
 [tool.black]
 line-length = 100
-target-version = ["py310", "py311", "py312"]
+target-version = ["py311", "py312"]
 include = '\.pyi?$'
 exclude = '''
 /(
@@ -82,7 +98,7 @@ exclude = '''
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 select = [
     "E",   # pycodestyle errors
     "W",   # pycodestyle warnings
@@ -102,7 +118,7 @@ ignore = [
 "tests/*" = ["S101"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true

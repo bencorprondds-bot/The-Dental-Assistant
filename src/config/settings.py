@@ -5,7 +5,6 @@ Uses Pydantic Settings for type-safe configuration with environment variable sup
 """
 
 from functools import lru_cache
-from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr
@@ -29,22 +28,43 @@ class Settings(BaseSettings):
     # ==========================================================================
     # Application Settings
     # ==========================================================================
-    app_name: str = "Dental Insurance Verifier"
-    app_version: str = "0.1.0"
+    app_name: str = "The Dental Assistant"
+    app_version: str = "0.2.0"
     debug: bool = Field(default=False, description="Enable debug mode")
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
     # ==========================================================================
+    # API Server Settings
+    # ==========================================================================
+    api_host: str = "0.0.0.0"
+    api_port: int = 8000
+    api_workers: int = 4
+    cors_origins: str = Field(
+        default="http://localhost:3000",
+        description="Comma-separated list of allowed CORS origins",
+    )
+    secret_key: SecretStr = Field(
+        default=SecretStr("CHANGE-ME-IN-PRODUCTION"),
+        description="Secret key for JWT token signing",
+    )
+    access_token_expire_minutes: int = 60
+
+    # ==========================================================================
     # Database Settings
     # ==========================================================================
-    database_path: Path = Field(
-        default=Path("data/dental_verifier.db"),
-        description="Path to SQLite database file",
+    database_url: str = Field(
+        default="sqlite+aiosqlite:///data/dental_assistant.db",
+        description="Async database URL (PostgreSQL recommended for production)",
     )
     database_encryption_key: SecretStr | None = Field(
         default=None,
         description="Encryption key for database (stored in OS keyring in production)",
     )
+
+    # ==========================================================================
+    # Redis Settings
+    # ==========================================================================
+    redis_url: str = "redis://localhost:6379/0"
 
     # ==========================================================================
     # Security Settings
@@ -55,6 +75,25 @@ class Settings(BaseSettings):
         default=30,
         description="Auto-logout after inactivity (HIPAA requirement)",
     )
+
+    # ==========================================================================
+    # Anthropic Claude Settings
+    # ==========================================================================
+    anthropic_api_key: SecretStr | None = Field(
+        default=None,
+        description="Anthropic API key for Claude",
+    )
+    anthropic_model: str = "claude-sonnet-4-20250514"
+    anthropic_max_tokens: int = 4096
+
+    # ==========================================================================
+    # Twilio Settings (Telephony)
+    # ==========================================================================
+    twilio_account_sid: str = ""
+    twilio_auth_token: SecretStr | None = None
+    twilio_phone_number: str = ""
+    twilio_tts_voice: str = "Polly.Joanna"
+    twilio_stt_language: str = "en-US"
 
     # ==========================================================================
     # EDI / Clearinghouse Settings
@@ -73,20 +112,6 @@ class Settings(BaseSettings):
         description="Run browser in headless mode",
     )
     browser_timeout_seconds: int = 60
-    browser_user_data_dir: Path = Field(
-        default=Path("browser_data"),
-        description="Directory for browser session persistence",
-    )
-    captcha_solver_api_key: SecretStr | None = None
-    captcha_solver_provider: Literal["2captcha", "capsolver", "none"] = "none"
-
-    # ==========================================================================
-    # Proxy Settings (for cloud deployment)
-    # ==========================================================================
-    proxy_enabled: bool = False
-    proxy_url: str | None = None
-    proxy_username: str | None = None
-    proxy_password: SecretStr | None = None
 
     # ==========================================================================
     # PMS Integration Settings
@@ -99,35 +124,10 @@ class Settings(BaseSettings):
     pms_password: SecretStr | None = None
 
     # ==========================================================================
-    # MFA Email Polling Settings
+    # Multi-Tenant Settings
     # ==========================================================================
-    mfa_email_enabled: bool = False
-    mfa_email_imap_server: str = ""
-    mfa_email_username: str = ""
-    mfa_email_password: SecretStr | None = None
-
-    # ==========================================================================
-    # UI Settings
-    # ==========================================================================
-    ui_theme: Literal["light", "dark", "system"] = "system"
-    ui_font_size: int = 12
-    minimize_to_tray: bool = True
-
-    def get_database_path(self) -> Path:
-        """Get absolute path to database, creating parent directories if needed."""
-        path = self.database_path
-        if not path.is_absolute():
-            path = Path.cwd() / path
-        path.parent.mkdir(parents=True, exist_ok=True)
-        return path
-
-    def get_browser_data_dir(self) -> Path:
-        """Get absolute path to browser data directory."""
-        path = self.browser_user_data_dir
-        if not path.is_absolute():
-            path = Path.cwd() / path
-        path.mkdir(parents=True, exist_ok=True)
-        return path
+    multi_tenant_enabled: bool = True
+    default_office_id: str | None = None
 
 
 @lru_cache

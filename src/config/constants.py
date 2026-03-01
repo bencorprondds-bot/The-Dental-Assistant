@@ -180,9 +180,85 @@ class AuditAction(str, Enum):
     LOGIN = "login"
     LOGOUT = "logout"
     VIEW_PATIENT = "view_patient"
+    CREATE_PATIENT = "create_patient"
+    UPDATE_PATIENT = "update_patient"
     VERIFY_ELIGIBILITY = "verify_eligibility"
     EXPORT_DATA = "export_data"
     PRINT_REPORT = "print_report"
     MODIFY_SETTINGS = "modify_settings"
     SCRAPE_PORTAL = "scrape_portal"
     API_CALL = "api_call"
+    # Phone system
+    PHONE_CALL_INBOUND = "phone_call_inbound"
+    PHONE_CALL_OUTBOUND = "phone_call_outbound"
+    PHONE_HANDOFF = "phone_handoff"
+    PHONE_CALL_RECORDED = "phone_call_recorded"
+    # Scheduling
+    APPOINTMENT_CREATED = "appointment_created"
+    APPOINTMENT_CANCELLED = "appointment_cancelled"
+    APPOINTMENT_CONFIRMED = "appointment_confirmed"
+    APPOINTMENT_COMPLETED = "appointment_completed"
+    # Records
+    RECORD_REQUESTED = "record_requested"
+    RECORD_RECEIVED = "record_received"
+    RECORD_VIEWED = "record_viewed"
+    # Onboarding
+    INTAKE_FORM_SUBMITTED = "intake_form_submitted"
+    CONSENT_SIGNED = "consent_signed"
+
+
+class CallIntent(str, Enum):
+    """Phone call intent categories for AI classification."""
+
+    SCHEDULE_APPOINTMENT = "schedule_appointment"
+    RESCHEDULE_APPOINTMENT = "reschedule_appointment"
+    CANCEL_APPOINTMENT = "cancel_appointment"
+    CONFIRM_APPOINTMENT = "confirm_appointment"
+    OFFICE_HOURS = "office_hours"
+    OFFICE_LOCATION = "office_location"
+    INSURANCE_QUESTION = "insurance_question"
+    NEW_PATIENT_INQUIRY = "new_patient_inquiry"
+    BILLING_QUESTION = "billing_question"
+    PRESCRIPTION_REFILL = "prescription_refill"
+    POST_OP_QUESTION = "post_op_question"
+    EMERGENCY = "emergency"
+    LAB_STATUS = "lab_status"
+    REFERRAL_STATUS = "referral_status"
+    SPEAK_TO_STAFF = "speak_to_staff"
+    OTHER = "other"
+
+
+class CallDisposition(str, Enum):
+    """How a call was resolved."""
+
+    AI_RESOLVED = "ai_resolved"
+    HANDOFF_TO_STAFF = "handoff_to_staff"
+    VOICEMAIL = "voicemail"
+    ABANDONED = "abandoned"
+    CALLBACK_SCHEDULED = "callback_scheduled"
+
+
+class AppointmentStatus(str, Enum):
+    """Appointment lifecycle states."""
+
+    SCHEDULED = "scheduled"
+    CONFIRMED = "confirmed"
+    CHECKED_IN = "checked_in"
+    IN_PROGRESS = "in_progress"
+    COMPLETED = "completed"
+    CANCELLED = "cancelled"
+    NO_SHOW = "no_show"
+    RESCHEDULED = "rescheduled"
+
+
+class HandoffReason(str, Enum):
+    """Reason the AI escalated a call to staff."""
+
+    COMPLEX_CLINICAL = "complex_clinical"
+    PATIENT_REQUEST = "patient_request"
+    LOW_CONFIDENCE = "low_confidence"
+    EMERGENCY_HIGH_URGENCY = "emergency_high_urgency"
+    COMPLAINT = "complaint"
+    INSURANCE_DISPUTE = "insurance_dispute"
+    FINANCIAL_NEGOTIATION = "financial_negotiation"
+    COMPREHENSION_ISSUE = "comprehension_issue"
